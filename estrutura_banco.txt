@@ -1,0 +1,31 @@
+Para criarmos nosso banco de dados usaremos as seguintes tabelas do
+banco de dados (unifunec)
+
+1) Sexo = {codsexo, nomesexo} 
+
+2) Rua = {codrua, nomerua} 
+
+3) Bairro = {codbairro, nomebairro} 
+
+4) Uf = {coduf, nomeuf, siglauf} 
+
+5) Cidade = {codcidade, nomecidade, coduffk}    
+
+6) Cep = {codcep, numerocep} 
+
+7) tipo = {codtipo, nometipo} 
+
+8) marca = {codmarca, nomemarca} 
+
+9) Cliente = {codcliente, nomecliente, codsexofk, codruafk, codbairrofk,
+ codcepfk, codcidadefk}
+
+10) Produto = {codproduto, nomeproduto, codtipofk, codmarcafk, quantidade, 
+valor, codfornecedorfk}
+
+11) Compra = {codcompra, datacompra, codclientefk}
+
+12) CompraProduto = {#(codcomprafk, codprodutofk), quantidade, valorcp}
+
+13) Fornecedor = {codfornecedor, nomefornecedor, codruafk, codbairrofk, codcepfk,
+ codcidadefk, telefonefornecedor, emailfornecedor}
