@@ -1,9 +1,11 @@
 package com.unifunec.vendas.models;
 
 import java.sql.Date;
+import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,6 +13,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -28,6 +31,9 @@ public class Compra {
     @ManyToOne
     @JoinColumn(name = "codclientefk")
     private Cliente cliente;
+
+    @OneToMany(cascade = CascadeType.REMOVE, mappedBy = "compra")
+    private List<CompraProduto> compraProdutos;
 
 
     public Long getCodcompra() {

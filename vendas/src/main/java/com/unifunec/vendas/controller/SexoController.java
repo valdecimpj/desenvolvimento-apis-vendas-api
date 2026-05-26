@@ -41,7 +41,7 @@ public class SexoController {
    }
 
    @DeleteMapping("/{id}")
-   public void deletaSexoId(@PathVariable Integer id) {
+   public void deletaSexoId(@PathVariable("id") Integer id) {
        sexoService.apagaSexoId(id);
    }
 

@@ -1,31 +1,31 @@
 Para criarmos nosso banco de dados usaremos as seguintes tabelas do
 banco de dados (unifunec)
 
-1) Sexo = {codsexo, nomesexo} 
+1) Sexo = {codsexo, nomesexo}  TODO
 
-2) Rua = {codrua, nomerua} 
+2) Rua = {codrua, nomerua} DONE
 
-3) Bairro = {codbairro, nomebairro} 
+3) Bairro = {codbairro, nomebairro} TODO
 
-4) Uf = {coduf, nomeuf, siglauf} 
+4) Uf = {coduf, nomeuf, siglauf} DONE
 
-5) Cidade = {codcidade, nomecidade, coduffk}    
+5) Cidade = {codcidade, nomecidade, coduffk} DONE
 
-6) Cep = {codcep, numerocep} 
+6) Cep = {codcep, numerocep} TODO
 
-7) tipo = {codtipo, nometipo} 
+7) tipo = {codtipo, nometipo} TODO
 
-8) marca = {codmarca, nomemarca} 
+8) marca = {codmarca, nomemarca} TODO
 
 9) Cliente = {codcliente, nomecliente, codsexofk, codruafk, codbairrofk,
- codcepfk, codcidadefk}
+ codcepfk, codcidadefk} TODO
 
 10) Produto = {codproduto, nomeproduto, codtipofk, codmarcafk, quantidade, 
-valor, codfornecedorfk}
+valor, codfornecedorfk} TODO
 
-11) Compra = {codcompra, datacompra, codclientefk}
+11) Compra = {codcompra, datacompra, codclientefk} TODO
 
-12) CompraProduto = {#(codcomprafk, codprodutofk), quantidade, valorcp}
+12) CompraProduto = {#(codcomprafk, codprodutofk), quantidade, valorcp} DONE
 
 13) Fornecedor = {codfornecedor, nomefornecedor, codruafk, codbairrofk, codcepfk,
- codcidadefk, telefonefornecedor, emailfornecedor}
+ codcidadefk, telefonefornecedor, emailfornecedor} TODO

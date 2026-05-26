@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.unifunec.vendas.forms.CompraProdutoFilterForm;
 import com.unifunec.vendas.models.CompraProduto;
 import com.unifunec.vendas.service.CompraProdutoService;
 
@@ -25,7 +26,7 @@ public class CompraProdutoController {
     }
 
     @GetMapping
-    public List<CompraProduto> listar() {
-        return service.listarTodos();
+    public List<CompraProduto> listar(CompraProdutoFilterForm filterForm) {
+        return service.listarTodos(filterForm);
     }
 }

@@ -40,7 +40,7 @@ public class CidadeController {
     }
 
     @DeleteMapping("/{id}")
-    public void deletaCidadeId(@PathVariable Integer id) {
+    public void deletaCidadeId(@PathVariable("id") Integer id) {
         cidadeService.apagaCidadeId(id);
     }
 

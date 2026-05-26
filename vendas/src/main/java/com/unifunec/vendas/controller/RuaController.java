@@ -39,7 +39,7 @@ public class RuaController {
     }
 
     @DeleteMapping("/{id}")
-    public void deletaRuaId(@PathVariable Integer id) {
+    public void deletaRuaId(@PathVariable("id") Integer id) {
         ruaService.apagaRuaId(id);
     }
 

@@ -40,7 +40,7 @@ private final UfService ufService;
    }
 
    @DeleteMapping("/{id}")
-   public void deletaUfId(@PathVariable Integer id) {
+   public void deletaUfId(@PathVariable("id") Integer id) {
        ufService.apagaUfId(id);
    }
 

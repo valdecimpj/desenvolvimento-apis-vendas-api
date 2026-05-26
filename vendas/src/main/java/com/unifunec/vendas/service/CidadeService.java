@@ -53,7 +53,6 @@ public class CidadeService {
         cidade.setUf(uf);
 
         return cidade;
-
     }
 
 }

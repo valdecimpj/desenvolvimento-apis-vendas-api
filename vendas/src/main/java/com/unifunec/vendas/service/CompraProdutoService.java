@@ -1,16 +1,19 @@
 package com.unifunec.vendas.service;
 
-
+import jakarta.persistence.criteria.Predicate;
 import jakarta.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.unifunec.vendas.forms.CompraProdutoFilterForm;
 import com.unifunec.vendas.models.Compra;
 import com.unifunec.vendas.models.CompraProduto;
 import com.unifunec.vendas.models.Produto;
 import com.unifunec.vendas.repository.CompraProdutoRepository;
 
+import java.sql.Timestamp;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,34 +25,57 @@ public class CompraProdutoService {
 
     @Transactional
     public CompraProduto salvar(CompraProduto novoItem) {
-    // 1. Garantir que a Compra e o Produto sejam instanciados 
-    // para satisfazer o @MapsId, usando os IDs vindos na PK
-    Long codCompra = novoItem.getId().getCodcomprafk();
-    Long codProduto = novoItem.getId().getCodprodutofk();
+        // 1. Garantir que a Compra e o Produto sejam instanciados
+        // para satisfazer o @MapsId, usando os IDs vindos na PK
+        Long codCompra = novoItem.getId().getCodcomprafk();
+        Long codProduto = novoItem.getId().getCodprodutofk();
 
-    // Criamos proxies (referências) para que o JPA consiga mapear o ID
-    Compra compraProxy = new Compra();
-    compraProxy.setCodcompra(codCompra);
-    novoItem.setCompra(compraProxy);
+        // Criamos proxies (referências) para que o JPA consiga mapear o ID
+        Compra compraProxy = new Compra();
+        compraProxy.setCodcompra(codCompra);
+        novoItem.setCompra(compraProxy);
 
-    Produto produtoProxy = new Produto();
-    produtoProxy.setCodproduto(codProduto);
-    novoItem.setProduto(produtoProxy);
+        Produto produtoProxy = new Produto();
+        produtoProxy.setCodproduto(codProduto);
+        novoItem.setProduto(produtoProxy);
 
-    // 2. Lógica de Update ou Insert (como conversamos antes)
-    Optional<CompraProduto> itemExistente = repository.findById(novoItem.getId());
+        // 2. Lógica de Update ou Insert (como conversamos antes)
+        Optional<CompraProduto> itemExistente = repository.findById(novoItem.getId());
 
-    if (itemExistente.isPresent()) {
-        CompraProduto itemParaAtualizar = itemExistente.get();
-        itemParaAtualizar.setQuantidade(itemParaAtualizar.getQuantidade() + novoItem.getQuantidade());
-        itemParaAtualizar.setValorcp(novoItem.getValorcp());
-        return repository.save(itemParaAtualizar);
-    } else {
-        return repository.save(novoItem);
+        if (itemExistente.isPresent()) {
+            CompraProduto itemParaAtualizar = itemExistente.get();
+            itemParaAtualizar.setQuantidade(itemParaAtualizar.getQuantidade() + novoItem.getQuantidade());
+            itemParaAtualizar.setValorcp(novoItem.getValorcp());
+            return repository.save(itemParaAtualizar);
+        } else {
+            return repository.save(novoItem);
+        }
     }
-}
 
-    public List<CompraProduto> listarTodos() {
-        return repository.findAll();
+    public List<CompraProduto> listarTodos(CompraProdutoFilterForm filterForm) {
+        return repository.findAll((root, query, criteriaBuilder) -> {
+            List<Predicate> predicates = new ArrayList<>();
+
+            if (filterForm.codcompra() != null)
+                predicates.add(criteriaBuilder.equal(root.get("id").get("codcomprafk"), filterForm.codcompra()));
+
+            if (filterForm.codproduto() != null)
+                predicates.add(criteriaBuilder.equal(root.get("id").get("codprodutofk"), filterForm.codproduto()));
+
+            if (filterForm.dataInicio() != null)
+                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("compra").get("datacompra"),
+                        Timestamp.from(filterForm.dataInicio())));
+
+            if (filterForm.dataFim() != null)
+                predicates.add(
+                        criteriaBuilder.lessThanOrEqualTo(root.get("compra").get("datacompra"),
+                                Timestamp.from(filterForm.dataFim())));
+
+            if (filterForm.codcliente() != null)
+                predicates.add(criteriaBuilder.equal(root.get("compra").get("cliente").get("codcliente"),
+                        filterForm.codcliente()));
+
+            return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
+        });
     }
 }
